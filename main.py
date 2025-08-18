@@ -41,9 +41,9 @@ def fetch_media_for_user(user_id: int):
         ]
     }
 
-@app.get("/user/{id}", response_class=HTMLResponse)
+@app.get("/home/{id}", response_class=HTMLResponse)
 async def read_item(request: Request, id: str):
     data = fetch_media_for_user(id)
     return templates.TemplateResponse(
-        request=request, name="user.html", context=data
+        request=request, name="home.html", context=data
     )
