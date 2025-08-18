@@ -20,13 +20,23 @@ def fetch_media_for_user(user_id: int):
                 "id": 1,
                 "type": "movie",
                 "title": "Halloweentown",
-                "rating": 3
+                "rating": 3,
+                "tags": ["horror"],
+                "image": "https://m.media-amazon.com/images/I/71FQqhhfwxL._AC_UY327_FMwebp_QL65_.jpg"
             },
             {
                 "id": 2,
                 "type": "movie",
                 "title": "Jaws",
-                "rating": 4
+                "rating": 4,
+                "tags": ["horror", "classic"],
+                "image": "https://m.media-amazon.com/images/I/710Lr9yiigL._AC_UY327_FMwebp_QL65_.jpg"
+            },
+            {
+                "id": 3,
+                "type": "movie",
+                "title": "Nosferatu",
+                "rating": 5
             }
         ]
     }

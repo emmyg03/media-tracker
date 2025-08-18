@@ -30,10 +30,12 @@ VALUES ('emma.gaeke@gmail.com', 'emmy'),
 
 INSERT INTO media (type, title)
 VALUES ('movie', 'Halloweentown'),
-       ('movie', 'Jaws');
+       ('movie', 'Jaws'),
+       ('movie', 'Nosferatu');
 
 INSERT INTO users_media (user_id, media_id, rating)
 VALUES (1, 1, 3),
         (2, 1, 1),
-        (2, 2, 4);
+        (2, 2, 4),
+        (1, 3, 5);
       

@@ -1,5 +1,5 @@
 <h1>Hello {{username}}</h1>
 
 {% for m in media %}
-    <p>{{ m.type }} {{ m.title }} {{ m.rating }}</p>
+    <p>{{ m.type }}: {{ m.title }}, Rating: {{ m.rating }}, <img src="{{m.image}}"></p>
 {% endfor %}
