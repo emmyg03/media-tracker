@@ -1,5 +1,84 @@
-<h1>Hello {{username}}</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Import font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 
-{% for m in media %}
-    <p>{{ m.type }}: {{ m.title }}, Rating: {{ m.rating }}, <img src="{{m.image}}"></p>
-{% endfor %}
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <style>
+.card {
+    width: 320px;
+    background-color: #fff;
+    border-radius: 20px;    /* rounded corners */
+    box-shadow: 0 25px 25px 0 hsla(219, 15%, 55%, 0.3);
+    overflow: hidden;   /* hides overflow so text and image don't show beyond boundaries of card */
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 16px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.img-container {
+    height: 385px;
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-position: top center; /* Centers the image horizontally and vertically */
+    background-size: cover; /* Scales the image to cover the entire container while maintaining aspect ratio */
+}
+
+.card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;    /* round image edges */
+}
+
+.card-title {
+    font-size: 22px;
+    color: #1f3251;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 24px;
+    margin-bottom: 0px;
+}
+
+.card-text {
+    font-size: 15px;
+    color: #7b879d;
+    text-align: center;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-top: 16px;
+    margin-bottom: 0px;
+}
+    </style>
+
+
+    <h1 class="hello-user">Hello {{username}}</h1>
+    <div class="media-container">
+        {% for m in media %}
+
+        <div class="card">
+            <div class="img-container" style="background-image: url('{{m.image}}')">
+                <!-- <img class="card-image" src="{{m.image}}" alt="QR Code"> -->
+            </div>
+            
+            <div class="card-content">
+                <h2 class="card-title">{{m.title}}</h2>
+                <p class="card-text">{{m.type}}, {{m.rating}}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

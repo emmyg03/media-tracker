@@ -36,7 +36,9 @@ def fetch_media_for_user(user_id: int):
                 "id": 3,
                 "type": "movie",
                 "title": "Nosferatu",
-                "rating": 5
+                "rating": 5,
+                "tags": ["horror", "thriller"],
+                "image": "https://m.media-amazon.com/images/I/813KZa-5clL._AC_UY327_FMwebp_QL65_.jpg"
             }
         ]
     }
