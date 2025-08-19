@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 
+    <!-- Add icon library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
     <link rel="stylesheet" href="/static/style.css">
     <title>Document</title>
 </head>
@@ -60,6 +63,10 @@
     margin-top: 16px;
     margin-bottom: 0px;
 }
+
+.checked {
+  color: orange;
+}
     </style>
 
 
@@ -74,7 +81,17 @@
             
             <div class="card-content">
                 <h2 class="card-title">{{m.title}}</h2>
-                <p class="card-text">{{m.type}}, {{m.rating}}</p>
+                <!-- <p class="card-text">{{m.type}}, {{m.rating}}</p> -->
+                 <p class="card-text">
+                    <!-- star rating -->
+                    {% for i in range(5) %}
+                        {% if i <= m.rating %}
+                            <span class="fa fa-star checked"></span>
+                        {% else %}
+                            <span class="fa fa-star"></span>
+                        {% endif %}                        
+                    {% endfor %}
+                 </p>
             </div>
         </div>
         {% endfor %}
