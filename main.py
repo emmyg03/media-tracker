@@ -27,25 +27,25 @@ def fetch_media_for_user(user_id: int):
                 "title": "Halloweentown",
                 "rating": 3,
                 "tags": ["horror"],
-                "image": "https://m.media-amazon.com/images/I/71FQqhhfwxL._AC_UY327_FMwebp_QL65_.jpg"
+                #"image": "https://m.media-amazon.com/images/I/71FQqhhfwxL._AC_UY327_FMwebp_QL65_.jpg"
             },
             {
                 "id": 2,
-                "titleId": "tt0173886",
+                "titleId": "tt0073195",
                 "type": "movie",
                 "title": "Jaws",
                 "rating": 4,
                 "tags": ["horror", "classic"],
-                "image": "https://m.media-amazon.com/images/I/710Lr9yiigL._AC_UY327_FMwebp_QL65_.jpg"
+                #"image": "https://m.media-amazon.com/images/I/710Lr9yiigL._AC_UY327_FMwebp_QL65_.jpg"
             },
             {
                 "id": 3,
-                "titleId": "tt0173886",
+                "titleId": "tt5040012",
                 "type": "movie",
                 "title": "Nosferatu",
                 "rating": 5,
                 "tags": ["horror", "thriller"],
-                "image": "https://m.media-amazon.com/images/I/813KZa-5clL._AC_UY327_FMwebp_QL65_.jpg"
+                #"image": "https://m.media-amazon.com/images/I/813KZa-5clL._AC_UY327_FMwebp_QL65_.jpg"
             }
         ]
     }
@@ -63,6 +63,8 @@ def fetch_media_for_user(user_id: int):
             rsp = response.json()  # Parse JSON response into a Python dictionary
             print("Data received:", rsp)
             m["url"] = rsp["primaryImage"]["url"]
+            m["tags"] = rsp["genres"]
+            m["mediaType"] = rsp["type"]
         else:
             print(f"Error: {response.status_code} - {response.text}")
 

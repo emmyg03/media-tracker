@@ -27,7 +27,7 @@ body {
     gap: 10px 20px; /* row-gap column gap */
 }
 
-.xcard {
+.card {
     width: 320px;
     background-color: #fff;
     border-radius: 20px;    /* rounded corners */
@@ -41,13 +41,20 @@ body {
     flex-direction: column;
 }
 
-.xcard-image {
+.img-container {
+    height: 385px;
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-position: top center; /* Centers the image horizontally and vertically */
+    background-size: cover; /* Scales the image to cover the entire container while maintaining aspect ratio */
+}
+
+.card-image {
     width: 100%;
     height: auto;
     border-radius: 10px;    /* round image edges */
 }
 
-.xcard-title {
+.card-title {
     font-size: 22px;
     color: #1f3251;
     font-weight: bold;
@@ -56,7 +63,11 @@ body {
     margin-bottom: 0px;
 }
 
-.xcard-text {
+.genre-tags {
+    text-align: center;
+}
+
+.star-rating {
     font-size: 15px;
     color: #7b879d;
     text-align: center;
@@ -64,6 +75,10 @@ body {
     padding-right: 16px;
     margin-top: 16px;
     margin-bottom: 0px;
+}
+
+.checked {
+  color: orange;
 }
 
 p {
