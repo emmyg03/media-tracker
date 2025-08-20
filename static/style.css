@@ -27,11 +27,10 @@ body {
     gap: 10px 20px; /* row-gap column gap */
 }
 
-.card {
+.xcard {
     width: 320px;
     background-color: #fff;
-    border-radius: 20px;    /* rounded corners */
-    box-shadow: 0 25px 25px 0 hsla(219, 15%, 55%, 0.3);
+    border: 2px solid #000;
     overflow: hidden;   /* hides overflow so text and image don't show beyond boundaries of card */
     padding-left: 16px;
     padding-right: 16px;
@@ -41,20 +40,20 @@ body {
     flex-direction: column;
 }
 
-.img-container {
+.ximg-container {
     height: 385px;
     background-repeat: no-repeat; /* Prevents the image from repeating */
     background-position: top center; /* Centers the image horizontally and vertically */
     background-size: cover; /* Scales the image to cover the entire container while maintaining aspect ratio */
 }
 
-.card-image {
+.xcard-image {
     width: 100%;
     height: auto;
     border-radius: 10px;    /* round image edges */
 }
 
-.card-title {
+.xcard-title {
     font-size: 22px;
     color: #1f3251;
     font-weight: bold;

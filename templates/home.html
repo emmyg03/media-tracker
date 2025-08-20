@@ -24,8 +24,7 @@
 .card {
     width: 320px;
     background-color: #fff;
-    border-radius: 20px;    /* rounded corners */
-    box-shadow: 0 25px 25px 0 hsla(219, 15%, 55%, 0.3);
+    border: 2px solid #000;
     overflow: hidden;   /* hides overflow so text and image don't show beyond boundaries of card */
     padding-left: 16px;
     padding-right: 16px;
@@ -84,12 +83,13 @@
             
             <div class="card-content">
                 <h2 class="card-title">{{m.title}}</h2>
+
                 <p class="genre-tags">
                     {% for i in m.tags %}
                         {{ i }}{% if not loop.last %} |{% endif %}
                     {% endfor %}
                 </p>
-                <!-- <p class="card-text">{{m.type}}, {{m.rating}}</p> -->
+
                  <p class="star-rating">
                     <!-- star rating -->
                     {% for i in range(5) %}
@@ -102,11 +102,13 @@
                  </p>
 
                  <p class="media-type-icon">
-                    <!-- <p>{{m.type}}</p> -->
                     {% if m.mediaType == "movie" or m.mediaType == "tvMovie" %}
                         <i class="material-icons">theaters</i>
+                    {% elif m.mediaType == "tvSeries" or m.mediaType == "tvMiniSeries" %}
+                        <i class="material-icons">tv</i>
                     {% endif %}  
                  </p>
+
             </div>
         </div>
         {% endfor %}

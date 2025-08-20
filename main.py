@@ -23,29 +23,42 @@ def fetch_media_for_user(user_id: int):
             {
                 "id": 1,
                 "titleId": "tt0173886",
-                "type": "movie",
-                "title": "Halloweentown",
+                #"type": "movie",
+                #"title": "Halloweentown",
                 "rating": 3,
-                "tags": ["horror"],
+                #"tags": ["horror"],
                 #"image": "https://m.media-amazon.com/images/I/71FQqhhfwxL._AC_UY327_FMwebp_QL65_.jpg"
             },
             {
                 "id": 2,
                 "titleId": "tt0073195",
-                "type": "movie",
-                "title": "Jaws",
+                #"type": "movie",
+                #"title": "Jaws",
                 "rating": 4,
-                "tags": ["horror", "classic"],
+                #"tags": ["horror", "classic"],
                 #"image": "https://m.media-amazon.com/images/I/710Lr9yiigL._AC_UY327_FMwebp_QL65_.jpg"
             },
             {
                 "id": 3,
                 "titleId": "tt5040012",
-                "type": "movie",
-                "title": "Nosferatu",
+                #"type": "movie",
+                #"title": "Nosferatu",
                 "rating": 5,
-                "tags": ["horror", "thriller"],
+                #"tags": ["horror", "thriller"],
                 #"image": "https://m.media-amazon.com/images/I/813KZa-5clL._AC_UY327_FMwebp_QL65_.jpg"
+            },
+            {
+                "id": 4,
+                "titleId": "tt2243973",
+                #"type": "movie",
+                #"title": "Hannibal",
+                "rating": 5,
+                #"tags": ["horror", "thriller"],
+            },
+            {
+                "id": 5,
+                "titleId": "tt3718778",
+                "rating": 5,
             }
         ]
     }
@@ -62,6 +75,7 @@ def fetch_media_for_user(user_id: int):
         if response.status_code == 200:
             rsp = response.json()  # Parse JSON response into a Python dictionary
             print("Data received:", rsp)
+            m["title"] = rsp["primaryTitle"]
             m["url"] = rsp["primaryImage"]["url"]
             m["tags"] = rsp["genres"]
             m["mediaType"] = rsp["type"]
