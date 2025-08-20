@@ -3,6 +3,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+import requests
+
 app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -11,13 +13,16 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
 def fetch_media_for_user(user_id: int):
-    return {
+
+    # https://api.imdbapi.dev/titles/
+    data = {
         "id": user_id,
         "email": "emma.gaeke@gmail.com",
         "username": "emmy",
         "media": [
             {
                 "id": 1,
+                "titleId": "tt0173886",
                 "type": "movie",
                 "title": "Halloweentown",
                 "rating": 3,
@@ -26,6 +31,7 @@ def fetch_media_for_user(user_id: int):
             },
             {
                 "id": 2,
+                "titleId": "tt0173886",
                 "type": "movie",
                 "title": "Jaws",
                 "rating": 4,
@@ -34,6 +40,7 @@ def fetch_media_for_user(user_id: int):
             },
             {
                 "id": 3,
+                "titleId": "tt0173886",
                 "type": "movie",
                 "title": "Nosferatu",
                 "rating": 5,
@@ -42,6 +49,24 @@ def fetch_media_for_user(user_id: int):
             }
         ]
     }
+
+
+    api_url = "https://api.imdbapi.dev/titles/"  # Replace with your API endpoint
+    
+
+    for m in data["media"]:
+        service_endpoint = api_url + m["titleId"]
+        response = requests.get(service_endpoint)
+
+        # Check for successful response (status code 200)
+        if response.status_code == 200:
+            rsp = response.json()  # Parse JSON response into a Python dictionary
+            print("Data received:", rsp)
+            m["url"] = rsp["primaryImage"]["url"]
+        else:
+            print(f"Error: {response.status_code} - {response.text}")
+
+    return data
 
 @app.get("/home/{id}", response_class=HTMLResponse)
 async def read_item(request: Request, id: str):
