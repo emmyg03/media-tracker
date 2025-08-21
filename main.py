@@ -4,6 +4,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 import requests
+import sqlite3
+
 
 app = FastAPI()
 
@@ -12,57 +14,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 templates = Jinja2Templates(directory="templates")
 
-def fetch_media_for_user(user_id: int):
-
-    # https://api.imdbapi.dev/titles/
-    data = {
-        "id": user_id,
-        "email": "emma.gaeke@gmail.com",
-        "username": "emmy",
-        "media": [
-            {
-                "id": 1,
-                "titleId": "tt0173886",
-                #"type": "movie",
-                #"title": "Halloweentown",
-                "rating": 3,
-                #"tags": ["horror"],
-                #"image": "https://m.media-amazon.com/images/I/71FQqhhfwxL._AC_UY327_FMwebp_QL65_.jpg"
-            },
-            {
-                "id": 2,
-                "titleId": "tt0073195",
-                #"type": "movie",
-                #"title": "Jaws",
-                "rating": 4,
-                #"tags": ["horror", "classic"],
-                #"image": "https://m.media-amazon.com/images/I/710Lr9yiigL._AC_UY327_FMwebp_QL65_.jpg"
-            },
-            {
-                "id": 3,
-                "titleId": "tt5040012",
-                #"type": "movie",
-                #"title": "Nosferatu",
-                "rating": 5,
-                #"tags": ["horror", "thriller"],
-                #"image": "https://m.media-amazon.com/images/I/813KZa-5clL._AC_UY327_FMwebp_QL65_.jpg"
-            },
-            {
-                "id": 4,
-                "titleId": "tt2243973",
-                #"type": "movie",
-                #"title": "Hannibal",
-                "rating": 5,
-                #"tags": ["horror", "thriller"],
-            },
-            {
-                "id": 5,
-                "titleId": "tt3718778",
-                "rating": 5,
-            }
-        ]
-    }
-
+def enrich_media(data):
 
     api_url = "https://api.imdbapi.dev/titles/"  # Replace with your API endpoint
     
@@ -74,7 +26,6 @@ def fetch_media_for_user(user_id: int):
         # Check for successful response (status code 200)
         if response.status_code == 200:
             rsp = response.json()  # Parse JSON response into a Python dictionary
-            print("Data received:", rsp)
             m["title"] = rsp["primaryTitle"]
             m["url"] = rsp["primaryImage"]["url"]
             m["tags"] = rsp["genres"]
@@ -83,6 +34,39 @@ def fetch_media_for_user(user_id: int):
             print(f"Error: {response.status_code} - {response.text}")
 
     return data
+
+
+def fetch_media_for_user (userId: int):
+    # Connect to the SQLite database. If the database file doesn't exist, it will be created.
+    conn = sqlite3.connect('media.db')
+
+    # Create a cursor object, which allows you to execute SQL commands.
+    cursor = conn.cursor()
+
+    # Execute a SELECT query to retrieve data.
+    cursor.execute("SELECT u.id, u.email, u.username, um.rating, m.titleId FROM users u JOIN users_media um ON u.id = um.user_id JOIN media m ON m.id = um.media_id WHERE u.id = ?", (userId,))
+
+    # Fetch all the results from the query.
+    rows = cursor.fetchall()
+
+    data = {}
+    data_media = []
+    for row in rows:
+        if id not in data:
+            data["id"] = row[0]
+            data["email"] = row[1]
+            data["username"] = row[2]
+        media = {}
+        media["rating"] = row[3]
+        media["titleId"] = row[4]
+        data_media.append(media)
+
+    data["media"] = data_media
+
+    # Close the database connection.
+    conn.close()
+
+    return enrich_media(data)
 
 @app.get("/home/{id}", response_class=HTMLResponse)
 async def read_item(request: Request, id: str):
